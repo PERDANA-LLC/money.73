@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What No One Tells You About Infinite banking</title>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1d2433;--muted:#5d6577;--line:#e4e0d6;--accent:#0f7b5f;--accent-soft:#e3f3ee;--mark:#fff1a8}
+[data-theme=dark]{--bg:#12151c;--card:#1a1f29;--ink:#e7e9ee;--muted:#9aa3b5;--line:#2a3140;--accent:#4fd1a5;--accent-soft:#1d3a33;--mark:#5c4f12}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Georgia,serif;transition:background .2s,color .2s}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:20}
+header{padding:56px 24px 28px;max-width:1180px;margin:0 auto}
+.kicker{font:600 13px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:12px 0 16px;letter-spacing:-.01em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:14px system-ui,sans-serif;color:var(--muted)}
+.tag{background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:999px;font-weight:600}
+.meta a{color:var(--accent)}
+.toolbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toolbar .in{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;gap:10px;align-items:center}
+.toolbar input{flex:1;font:15px system-ui,sans-serif;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.toolbar button{font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#count{font:13px system-ui,sans-serif;color:var(--muted);white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 24px 80px;display:grid;grid-template-columns:260px 1fr;gap:40px}
+nav{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;font:14px/1.4 system-ui,sans-serif}
+nav h4{margin:0 0 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+nav a{display:block;padding:6px 10px;border-left:2px solid var(--line);color:var(--muted);text-decoration:none}
+nav a.active,nav a:hover{border-color:var(--accent);color:var(--ink);background:var(--accent-soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 40px 32px;min-width:0}
+article h2{font-size:24px;margin:36px 0 12px;padding-top:8px;scroll-margin-top:80px}
+article h2 a{font-size:12px;font-family:system-ui,sans-serif;font-weight:500}
+article ul{padding-left:0;list-style:none}
+article li{position:relative;padding:10px 0 10px 26px;border-bottom:1px dashed var(--line)}
+article li:last-child{border-bottom:0}
+article li::before{content:"";position:absolute;left:6px;top:20px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+article a{color:var(--accent);text-decoration:none}
+article a:hover{text-decoration:underline}
+article li a{font:12px system-ui,sans-serif;background:var(--accent-soft);padding:1px 7px;border-radius:6px;white-space:nowrap}
+mark{background:var(--mark);color:inherit;border-radius:3px}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+#top.show{opacity:1;pointer-events:auto}
+footer{text-align:center;font:13px system-ui,sans-serif;color:var(--muted);padding:0 24px 40px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static;max-height:none}article{padding:4px 20px 24px}}
+@media print{.toolbar,nav,#top,#progress{display:none}.wrap{display:block}article{border:0}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header>
+  <div class="kicker">Money notes · No. 73</div>
+  <h1>What No One Tells You About Infinite banking</h1>
+  <div class="meta"><span class="tag">Business/Finance</span><span>Summary notes</span><a id="srclink" href="https://www.youtube.com/watch?v=WxbR6VJAvlI" target="_blank" rel="noopener">Watch the source video ↗</a></div>
+</header>
+<div class="toolbar"><div class="in">
+  <input id="q" type="search" placeholder="Search these notes…" aria-label="Search notes">
+  <span id="count"></span>
+  <button id="theme" type="button" aria-label="Toggle dark mode">◐</button>
+</div></div>
+<div class="wrap">
+  <nav id="toc"><h4>Contents</h4></nav>
+  <article id="content">
+<h2>Introduction to Infinite Banking Concept</h2>
+<ul>
+<li>Infinite banking involves setting up an overfunded, high-cash-value life insurance policy, with the objective of putting in as much money as possible to earn a guaranteed contractual rate of return <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI&amp;t=117s">(00:01:57)</a>.</li>
+<li>The cash value in the policy grows at a rate of 4-6% net return, and the growth is tax-free as long as the IRS guidelines are met, which is based on the cash value to death benefit ratio <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI&amp;t=156s">(00:02:36)</a>.</li>
+<li>The insurance company provides a private line of credit using the cash value as collateral, allowing the policyholder to borrow money while their cash value continues to compound and grow, which can be used to buy assets such as real estate <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI&amp;t=247s">(00:04:07)</a>.</li>
+</ul>
+<h2>Strategic Use of Infinite Banking for Asset Acquisition</h2>
+<ul>
+<li>The goal is to get money into assets as fast as possible, and it depends on where you're starting, whether to start with real estate or a life insurance policy <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI&amp;t=532s">(00:08:52)</a>.</li>
+<li>A life insurance policy can be used to store profits and provide a private line of credit to acquire the next asset, with the objective of buying assets that generate cash flow and storing the profit in the policies <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI&amp;t=549s">(00:09:09)</a>.</li>
+</ul>
+<h2>Borrowing and Repayment in Infinite Banking</h2>
+<ul>
+<li>When borrowing against a life insurance policy, the interest rate can be between 4.5% and 6%, and the goal is to pay it off as fast as possible to restore the line of credit and do it again <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI&amp;t=620s">(00:10:20)</a>.</li>
+<li>A good life insurance policy for infinite banking should have 70-90% of the initial investment available in cash value, and the agent's commission should be minimized, typically between $3,000 to $5,000 <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI&amp;t=750s">(00:12:30)</a>.</li>
+</ul>
+<h2>Choosing the Right Life Insurance Policy</h2>
+<ul>
+<li>A good life insurance policy for infinite banking should have 70-90% of the initial investment available in cash value, and the agent's commission should be minimized, typically between $3,000 to $5,000 <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI&amp;t=750s">(00:12:30)</a>.</li>
+<li>The commissions for life insurance agents can be high, and it's essential to ask about the commission and ensure it's reasonable, with a good policy having a low commission and high cash value <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI&amp;t=844s">(00:14:04)</a>.</li>
+</ul>
+<h2>Financial Freedom Through Infinite Banking</h2>
+<ul>
+<li>To achieve financial freedom, it's essential to have a strategy, such as the infinite banking concept, which involves using a life insurance policy to accumulate wealth and then leveraging it to invest in assets like real estate <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI&amp;t=988s">(00:16:28)</a>.</li>
+<li>When setting up an infinite banking policy, it's crucial to consider the death benefit and cash value, ensuring that the death benefit is minimized to maximize cash value, and to have an agent who can provide guidance on using the policy effectively <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI&amp;t=1041s">(00:17:21)</a>.</li>
+</ul>
+<h2>Policy Structure and Insurance Types</h2>
+<ul>
+<li>A combination of whole life insurance and term insurance can be used to achieve the desired level of death benefit and cash value, with the term insurance supplementing the whole life insurance to provide additional coverage <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI&amp;t=1084s">(00:18:04)</a>.</li>
+</ul>
+<h2>Wealth Accumulation Cycle in Infinite Banking</h2>
+<ul>
+<li>The infinite banking strategy involves using the cash value of the life insurance policy to invest in assets, such as real estate, and then using the cash flow from those assets to pay off the policy loan, creating a cycle of wealth accumulation <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI&amp;t=1320s">(00:22:00)</a>.</li>
+<li>The goal is to have a minimum of 5 years' worth of retirement expenses built up in cash value inside the life insurance policy, and to use the policy as a growth vehicle and a capital vehicle in conjunction with real estate investments <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI&amp;t=1309s">(00:21:49)</a>.</li>
+</ul>
+<h2>Passive Income and System Integration</h2>
+<ul>
+<li>The concept of a "passive income machine" combines overfunded high cash value life insurance, referred to as a "vault", and turnkey real estate into one system <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI&amp;t=1466s">(00:24:26)</a>.</li>
+<li>A book was written to document this system after it had been proven to work with thousands of clients in various financial circumstances <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI&amp;t=1477s">(00:24:37)</a>.</li>
+</ul>
+<h2>Documentation and Educational Resources</h2>
+<ul>
+<li>The book, which can be found at Retirein10years.com, was co-authored with Robert Allen and features a foreword by Robert Kiasaki, and comes with a companion course and calculators to help build personalized insurance policies and retirement plans <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI&amp;t=1507s">(00:25:07)</a>.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WxbR6VJAvlI">website</a></li>
+</ul>
+  </article>
+</div>
+<footer>Summary notes of the linked video, kept for personal study. Not financial advice.</footer>
+<button id="top" aria-label="Back to top">↑</button>
+<script>
+(function(){
+  var root=document.documentElement, art=document.getElementById('content');
+  var saved=localStorage.getItem('money-theme');
+  if(saved)root.dataset.theme=saved;else if(matchMedia('(prefers-color-scheme: dark)').matches)root.dataset.theme='dark';
+  document.getElementById('theme').onclick=function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('money-theme',root.dataset.theme)};
+  var src=document.getElementById('srclink');if(!src.getAttribute('href'))src.remove();
+  // Drop the trailing "Sources" heading block from the article body into the header link
+  var hs=[].slice.call(art.querySelectorAll('h2')), toc=document.getElementById('toc');
+  hs.forEach(function(h,i){
+    h.id='s'+(i+1);
+    var label=h.cloneNode(true);[].forEach.call(label.querySelectorAll('a'),function(a){a.remove()});
+    var a=document.createElement('a');a.href='#'+h.id;a.textContent=label.textContent.trim();toc.appendChild(a);
+  });
+  if(hs.length<2)toc.classList.add('hide');
+  if(hs.length<2)document.querySelector('.wrap').style.gridTemplateColumns='1fr';
+  var links=[].slice.call(toc.querySelectorAll('a'));
+  var items=[].slice.call(art.querySelectorAll('li'));
+  items.forEach(function(li){li.dataset.html=li.innerHTML});
+  var q=document.getElementById('q'),count=document.getElementById('count');
+  function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+  q.oninput=function(){
+    var v=q.value.trim(),n=0,re=v?new RegExp('('+esc(v)+')','gi'):null;
+    items.forEach(function(li){
+      li.innerHTML=li.dataset.html;
+      if(!re){li.classList.remove('hide');return}
+      var hit=li.textContent.toLowerCase().indexOf(v.toLowerCase())>-1;
+      li.classList.toggle('hide',!hit);
+      if(hit){n++;var w=document.createTreeWalker(li,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())if(!w.currentNode.parentNode.closest('a'))nodes.push(w.currentNode);
+        nodes.forEach(function(t){if(!re.test(t.nodeValue))return;re.lastIndex=0;var s=document.createElement('span');s.innerHTML=t.nodeValue.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(re,'<mark>$1</mark>');t.replaceWith(s)})}
+    });
+    hs.forEach(function(h){var el=h.nextElementSibling,any=false;while(el&&el.tagName!=='H2'){if(el.tagName==='UL'&&el.querySelector('li:not(.hide)'))any=true;if(el.tagName!=='UL'&&el.tagName!=='H2')any=any||!re;el=el.nextElementSibling}h.classList.toggle('hide',!!re&&!any)});
+    count.textContent=re?n+' match'+(n===1?'':'es'):'';
+  };
+  var bar=document.getElementById('progress'),top=document.getElementById('top');
+  top.onclick=function(){scrollTo(0,0)};
+  function onScroll(){
+    var h=document.body.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%';
+    top.classList.toggle('show',scrollY>600);
+    var cur=null;hs.forEach(function(x){if(x.getBoundingClientRect().top<120)cur=x.id});
+    links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>
